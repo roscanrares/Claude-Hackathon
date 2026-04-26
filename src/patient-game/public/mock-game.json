@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "session_id": "demo",
+  "patient": {
+    "name": "Maria",
+    "age": 62,
+    "profession": "chef",
+    "aphasia_type": "anomic",
+    "difficulty": "easy",
+    "focus_area": "kitchen"
+  },
+  "assets": {
+    "photos_base": "/mock/photos",
+    "objects_base": "/mock/objects",
+    "audio_base": "/mock/audio"
+  },
+  "screens": [
+    {
+      "id": "screen_1",
+      "type": "start",
+      "title": "Hello, Maria!",
+      "subtitle": "Let's explore together.",
+      "audio": null,
+      "tts_text": "Hello Maria. Are you ready to play?",
+      "cta": "Start"
+    },
+    {
+      "id": "screen_2",
+      "type": "photo_explore",
+      "photo": "kitchen_1.jpg",
+      "instruction": "Tap the knife.",
+      "instruction_audio": null,
+      "tts_text": "Tap the knife.",
+      "target_object_id": "knife_01",
+      "hotspots": [
+        {
+          "object_id": "knife_01",
+          "bbox": { "x": 0.42, "y": 0.46, "w": 0.18, "h": 0.10 },
+          "is_correct": true,
+          "name": "knife"
+        },
+        {
+          "object_id": "bread_01",
+          "bbox": { "x": 0.18, "y": 0.40, "w": 0.20, "h": 0.16 },
+          "is_correct": false,
+          "name": "bread"
+        },
+        {
+          "object_id": "plate_01",
+          "bbox": { "x": 0.62, "y": 0.62, "w": 0.22, "h": 0.14 },
+          "is_correct": false,
+          "name": "plate"
+        }
+      ],
+      "hints": [
+        { "level": 1, "text": "It's used for cutting.", "audio": null },
+        { "level": 2, "text": "It's near the bread.", "audio": null },
+        { "level": 3, "text": "It's right here.", "audio": null, "visual": "glow_target" }
+      ],
+      "feedback": {
+        "correct": { "text": "Yes! That's the knife.", "audio": null },
+        "incorrect": { "text": "That's a {tapped}. Try again.", "audio": null }
+      }
+    },
+    {
+      "id": "screen_3",
+      "type": "naming",
+      "object_image": "knife.svg",
+      "instruction": "What is this?",
+      "instruction_audio": null,
+      "tts_text": "What is this?",
+      "options": [
+        { "text": "fork", "audio": null, "is_correct": false },
+        { "text": "knife", "audio": null, "is_correct": true },
+        { "text": "spoon", "audio": null, "is_correct": false },
+        { "text": "plate", "audio": null, "is_correct": false }
+      ],
+      "hints": [
+        { "level": 1, "text": "It cuts the bread.", "audio": null },
+        { "level": 2, "text": "Five letters, starts with K.", "audio": null }
+      ],
+      "feedback": {
+        "correct": { "text": "Excellent! Knife.", "audio": null },
+        "incorrect": { "text": "That's a {tapped}. Try again.", "audio": null }
+      }
+    },
+    {
+      "id": "screen_4",
+      "type": "photo_explore",
+      "photo": "kitchen_2.jpg",
+      "instruction": "Tap the pot.",
+      "instruction_audio": null,
+      "tts_text": "Tap the pot.",
+      "target_object_id": "pot_01",
+      "hotspots": [
+        {
+          "object_id": "pot_01",
+          "bbox": { "x": 0.30, "y": 0.50, "w": 0.30, "h": 0.20 },
+          "is_correct": true,
+          "name": "pot"
+        },
+        {
+          "object_id": "spoon_01",
+          "bbox": { "x": 0.66, "y": 0.40, "w": 0.18, "h": 0.18 },
+          "is_correct": false,
+          "name": "spoon"
+        }
+      ],
+      "hints": [
+        { "level": 1, "text": "We cook soup in it.", "audio": null },
+        { "level": 2, "text": "It's a big metal one.", "audio": null },
+        { "level": 3, "text": "Right here!", "audio": null, "visual": "glow_target" }
+      ],
+      "feedback": {
+        "correct": { "text": "Great! That's the pot.", "audio": null },
+        "incorrect": { "text": "That's a {tapped}. Try again.", "audio": null }
+      }
+    },
+    {
+      "id": "screen_5",
+      "type": "naming",
+      "object_image": "pot.svg",
+      "instruction": "What is this?",
+      "instruction_audio": null,
+      "tts_text": "What is this?",
+      "options": [
+        { "text": "lamp", "audio": null, "is_correct": false },
+        { "text": "book", "audio": null, "is_correct": false },
+        { "text": "pot", "audio": null, "is_correct": true },
+        { "text": "plate", "audio": null, "is_correct": false }
+      ],
+      "hints": [
+        { "level": 1, "text": "We cook in it.", "audio": null }
+      ],
+      "feedback": {
+        "correct": { "text": "Yes! A pot.", "audio": null },
+        "incorrect": { "text": "That's a {tapped}. Try again.", "audio": null }
+      }
+    },
+    {
+      "id": "screen_6",
+      "type": "categorize",
+      "instruction": "Tap things for cooking.",
+      "instruction_audio": null,
+      "tts_text": "Tap everything you use for cooking.",
+      "items": [
+        { "object_id": "pot_01", "image": "pot.svg", "is_correct": true, "name": "pot" },
+        { "object_id": "knife_01", "image": "knife.svg", "is_correct": true, "name": "knife" },
+        { "object_id": "spoon_01", "image": "spoon.svg", "is_correct": true, "name": "spoon" },
+        { "object_id": "lamp_01", "image": "lamp.svg", "is_correct": false, "name": "lamp" },
+        { "object_id": "book_01", "image": "book.svg", "is_correct": false, "name": "book" },
+        { "object_id": "plate_01", "image": "plate.svg", "is_correct": false, "name": "plate" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Three are for cooking.", "audio": null },
+        { "level": 2, "text": "Pot, knife, spoon.", "audio": null }
+      ],
+      "feedback": {
+        "correct": { "text": "Wonderful! All correct.", "audio": null },
+        "incorrect": { "text": "Almost. Try again.", "audio": null }
+      }
+    },
+    {
+      "id": "screen_7",
+      "type": "end",
+      "title": "Great job, Maria!",
+      "summary": { "screens_completed": 6, "duration_seconds": 240 },
+      "audio": null,
+      "tts_text": "Great job Maria. Well done!",
+      "cta_play_again": true
+    }
+  ]
+}

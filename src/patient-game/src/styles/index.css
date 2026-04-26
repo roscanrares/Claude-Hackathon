@@ -1,0 +1,496 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Task 27 z-tiers (0 photo / 10 hotspots / 20 instruction / 30 controls / 40 feedback / 50 encourage / 60 confetti) + gap utilities */
+.ui-tier-photo{z-index:0}.ui-tier-hotspots{z-index:10}.ui-tier-instruction{z-index:20}.ui-tier-controls{z-index:30}.ui-tier-feedback{z-index:40}.ui-tier-encourage{z-index:50}.ui-tier-confetti{z-index:60}
+.gap-tap-tight{gap:8px}.gap-tap-grid{gap:12px}.gap-tap-wide{gap:16px}.gap-tap-column{gap:24px}
+
+/* Patient game globals — portrait, mobile-first, no scroll */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+
+/* Use 100dvh / 100dvw to handle mobile chrome correctly */
+.full-screen {
+  width: 100dvw;
+  height: 100dvh;
+}
+
+/* Hide outline except for keyboard focus */
+*:focus { outline: none; }
+*:focus-visible { outline: 2px solid #D4725C; outline-offset: 2px; }
+
+/* Honor reduced-motion: kill non-essential animations and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Therapist-configured photo_explore highlight modes (Task 09) --- */
+/* Warm amber tone matches the rest of the patient-game palette (coral/ember). */
+
+/* "always" mode: subtle, static warm border on the correct hotspot. */
+.highlight-always {
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 200, 0, 0.20),
+    0 0 12px 2px rgba(255, 200, 0, 0.10);
+}
+
+/* "adaptive" Level 1: gentle pulsing glow. */
+.highlight-adaptive-1 {
+  animation: pulse-glow-soft 2s ease-in-out infinite;
+}
+
+/* "adaptive" Level 2: stronger, faster pulse with deeper warm tone. */
+.highlight-adaptive-2 {
+  animation: pulse-glow-strong 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-soft {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 200, 0, 0.18),
+      0 0 10px 2px rgba(255, 200, 0, 0.10);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 200, 0, 0.32),
+      0 0 18px 6px rgba(255, 200, 0, 0.25);
+  }
+}
+
+@keyframes pulse-glow-strong {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 4px rgba(255, 170, 30, 0.30),
+      0 0 18px 4px rgba(255, 170, 30, 0.30);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 5px rgba(255, 140, 20, 0.55),
+      0 0 32px 10px rgba(255, 140, 20, 0.55);
+  }
+}
+
+/* Reduced-motion users: replace the pulse with a static visible border so the
+   guidance still helps them, just without the animation. Level 2 stays a
+   touch stronger than Level 1 to preserve the escalation cue visually. */
+@media (prefers-reduced-motion: reduce) {
+  .highlight-adaptive-1 {
+    animation: none !important;
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 200, 0, 0.25),
+      0 0 12px 2px rgba(255, 200, 0, 0.15);
+  }
+  .highlight-adaptive-2 {
+    animation: none !important;
+    box-shadow:
+      inset 0 0 0 5px rgba(255, 140, 20, 0.45),
+      0 0 16px 4px rgba(255, 140, 20, 0.35);
+  }
+}
+
+/* ─── Task 22: End Screen Celebration ───────────────────────────────────── */
+
+/* Name bounce: scale in from 0 to 1.1 then settle to 1.0, cubic-bezier for back-out */
+.name-bounce {
+  animation: name-bounce-kf 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes name-bounce-kf {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Floating sparkles: rise from bottom with random horizontal drift and fade */
+.float-up-sparkle {
+  animation: float-up-sparkle-kf linear forwards;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 100, 0.6));
+}
+
+@keyframes float-up-sparkle-kf {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100dvh) translateX(var(--drift, 20px));
+  }
+}
+
+/* Collection card fade-in stagger */
+.collection-card-fade-in {
+  animation: collection-card-fade-in-kf 400ms ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes collection-card-fade-in-kf {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Reduced-motion: disable sparkle animation, disable name bounce, disable collection fade-in */
+@media (prefers-reduced-motion: reduce) {
+  .name-bounce {
+    animation: none !important;
+    transform: scale(1);
+    opacity: 1;
+  }
+  .float-up-sparkle {
+    animation: none !important;
+    display: none !important;
+  }
+  .collection-card-fade-in {
+    animation: none !important;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Task 14: Duolingo-style juice ────────────────────────────────────── */
+
+/* Confetti particle: shoots toward (--cf-dx, --cf-dy) with simulated gravity
+   on the y-axis (overshoot then fall). Origin is the absolute (left/top) the
+   parent JSX wrote; the keyframe is the displacement. */
+.confetti-particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: confetti-fly 850ms cubic-bezier(0.18, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes confetti-fly {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform:
+      translate(calc(-50% + var(--cf-dx)), calc(-50% + var(--cf-dy)))
+      rotate(calc(var(--cf-rot) * 0.6));
+    opacity: 1;
+  }
+  100% {
+    /* Gravity pulls past dy by ~80px while x continues a little. */
+    transform:
+      translate(calc(-50% + var(--cf-dx) * 1.1), calc(-50% + var(--cf-dy) + 100px))
+      rotate(var(--cf-rot));
+    opacity: 0;
+  }
+}
+
+/* Streak counter bounce: brief pop on increment. */
+.streak-bounce {
+  animation: streak-bounce-kf 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes streak-bounce-kf {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.18); }
+  70%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Milestone flame: subtle continuous flicker. */
+.streak-flame-pulse {
+  animation: streak-flame-kf 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes streak-flame-kf {
+  0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 2px rgba(255,140,20,0.4)); }
+  50%      { transform: scale(1.12) rotate(2deg); filter: drop-shadow(0 0 6px rgba(255,200,0,0.6)); }
+}
+
+/* ProgressPlant: stage crossfade + bounce + sparkle. */
+.plant-fade-in {
+  animation: plant-fade-kf 300ms ease-out;
+}
+
+@keyframes plant-fade-kf {
+  0%   { opacity: 0; transform: scale(0.78); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.plant-bounce {
+  animation: plant-bounce-kf 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes plant-bounce-kf {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.plant-sparkle {
+  animation: plant-sparkle-kf 600ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes plant-sparkle-kf {
+  0%   { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  35%  { opacity: 1; transform: scale(1.2) rotate(15deg); }
+  100% { opacity: 0; transform: scale(0.8) rotate(-10deg); }
+}
+
+/* Success headline (varied "Perfect!" / "You got it!") above feedback. */
+.success-headline {
+  animation: success-headline-kf 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes success-headline-kf {
+  0%   { opacity: 0; transform: translate(-50%, -8px) scale(0.86); }
+  60%  { opacity: 1; transform: translate(-50%, 2px) scale(1.06); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* End-screen big tree: gentle scale-in then a slow happy sway. */
+.end-screen-tree {
+  animation: end-tree-pop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: 50% 100%;
+}
+
+.end-screen-tree > span {
+  animation: end-tree-sway 4s ease-in-out infinite;
+  animation-delay: 700ms;
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+@keyframes end-tree-pop {
+  0%   { opacity: 0; transform: scale(0.4); }
+  60%  { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes end-tree-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+/* Reduced-motion: kill confetti + decorative animations. The honor-
+   reduced-motion block at the top of this file already scales animation
+   durations to 0.001ms for everything; we double-up here by also dropping
+   transforms so confetti doesn't flash visible-then-gone. */
+@media (prefers-reduced-motion: reduce) {
+  .confetti-particle,
+  .plant-sparkle,
+  .streak-flame-pulse {
+    display: none !important;
+  }
+  .streak-bounce,
+  .plant-bounce,
+  .end-screen-tree,
+  .end-screen-tree > span,
+  .success-headline,
+  .plant-fade-in {
+    animation: none !important;
+  }
+}
+
+/* ─── Task 17: Tutorial Overlay Animations ──────────────────────────────── */
+
+.tutorial-slide-icon {
+  font-size: 5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: tutorial-slide-fade-in 300ms ease-out forwards;
+}
+
+@keyframes tutorial-slide-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide 1: Hand tap animation — hand slides up from bottom, object glows green. */
+.hand-tap-icon {
+  position: relative;
+  animation: hand-tap-slide-up 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hand-tap-icon::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 3px solid rgba(34, 197, 94, 0.4);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: hand-tap-glow-pulse 500ms ease-in-out 400ms infinite;
+  pointer-events: none;
+}
+
+@keyframes hand-tap-slide-up {
+  0% {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes hand-tap-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    border-color: rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+    border-color: rgba(34, 197, 94, 0.8);
+  }
+}
+
+/* Slide 2: Speaker ripple animation — concentric circles expand outward. */
+.speaker-ripple-icon {
+  position: relative;
+}
+
+.speaker-ripple-icon::before,
+.speaker-ripple-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(255, 140, 20, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.speaker-ripple-icon::before {
+  width: 120px;
+  height: 120px;
+  animation: speaker-ripple-expand 1s ease-out infinite;
+}
+
+.speaker-ripple-icon::after {
+  width: 160px;
+  height: 160px;
+  animation: speaker-ripple-expand 1s ease-out 0.3s infinite;
+}
+
+@keyframes speaker-ripple-expand {
+  0% {
+    border-color: rgba(255, 140, 20, 0.8);
+    opacity: 1;
+  }
+  100% {
+    border-color: rgba(255, 140, 20, 0);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+}
+
+/* Slide 3: Lightbulb glow animation — bulb pulses then hint card flips in. */
+.lightbulb-glow-icon {
+  animation: lightbulb-glow-pulse 600ms ease-in-out infinite;
+}
+
+@keyframes lightbulb-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(255, 200, 0, 0.4));
+    text-shadow: 0 0 8px rgba(255, 200, 0, 0.3);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 200, 0, 0.8));
+    text-shadow: 0 0 20px rgba(255, 200, 0, 0.6);
+  }
+}
+
+/* Reduced-motion: replace all tutorial animations with static states. */
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-slide-icon {
+    animation: none !important;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hand-tap-icon {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hand-tap-icon::after {
+    animation: none !important;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.3);
+    border-color: rgba(34, 197, 94, 0.6);
+  }
+
+  .speaker-ripple-icon::before,
+  .speaker-ripple-icon::after {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .lightbulb-glow-icon {
+    animation: none !important;
+    filter: drop-shadow(0 0 12px rgba(255, 200, 0, 0.6));
+    text-shadow: 0 0 12px rgba(255, 200, 0, 0.4);
+  }
+}

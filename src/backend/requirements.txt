@@ -1,0 +1,22 @@
+# FastAPI + serving
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sse-starlette>=2.1
+python-multipart>=0.0.9
+pydantic>=2.7
+python-dotenv>=1.0
+
+# Anthropic SDK (matches sam-test/venv)
+anthropic>=0.30
+
+# Vision pipeline deps (already in sam-test/venv — listed for completeness)
+torch>=2.4
+transformers>=4.40
+sam2>=1.1
+open_clip_torch>=2.24
+opencv-python>=4.8
+pillow>=10.0
+numpy>=1.26,<2.3
+
+# TTS — optional but expected
+TTS>=0.22

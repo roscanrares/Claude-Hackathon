@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp *)",
+      "mcp__ruflo__config_list",
+      "mcp__ruflo__guidance_capabilities",
+      "mcp__ruflo__config_get",
+      "Bash(node -e \"require\\('openai'\\)\")",
+      "Bash(npm list *)",
+      "mcp__ruflo__config_set"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "claude-flow"
+  ]
+}
